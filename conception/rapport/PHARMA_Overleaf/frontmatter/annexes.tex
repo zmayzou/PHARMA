@@ -1,0 +1,62 @@
+\prelim{Annexes}
+\section*{Annexe A -- Organisation du projet}
+\addcontentsline{toc}{section}{Annexe A -- Organisation du projet}
+\begin{verbatim}
+Pharma/
+|-- pom.xml
+|-- run.cmd
+|-- backup.ps1
+|-- src/
+|   |-- main/java/ma/pharma/
+|   |   |-- App.java, Launcher.java
+|   |   |-- LoginController.java
+|   |   |-- MainController.java
+|   |   |-- PharmaService.java
+|   |   |-- Domain.java, Dao.java, Db.java
+|   |   |-- Password.java, Pdf.java
+|   |   |-- DemoSetup.java
+|   |-- main/resources/
+|   |-- test/
+|-- sql/install.sql
+|-- docs/
+|-- dist/Pharma/
+\end{verbatim}
+Les fichiers privés de configuration et les données locales ne sont pas inclus dans l'archive du code source.
+\section*{Annexe B -- Guide de démonstration}
+\addcontentsline{toc}{section}{Annexe B -- Guide de démonstration}
+\begin{enumerate}
+\item Démarrer le projet préparé avec \texttt{run.cmd} ou le raccourci PHARMA du Bureau Windows.
+\item Se connecter avec un compte fictif dont le rôle est adapté à la démonstration.
+\item Avec le responsable, consulter le catalogue, les lots et les alertes.
+\item Présenter une réception valide avec un fournisseur et un bon unique.
+\item Montrer une vente de plusieurs boîtes et expliquer la sélection FEFO.
+\item Présenter le ticket PDF et les mouvements associés.
+\item Déconnecter, puis illustrer le menu d'administration et la sauvegarde.
+\end{enumerate}
+\section*{Annexe C -- Planning indicatif}
+\addcontentsline{toc}{section}{Annexe C -- Planning indicatif}
+Le cahier des charges propose ce planning sur quatre semaines à titre indicatif. Il ne s'agit pas d'un relevé du temps réellement passé.
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{p{3cm}Y}\toprule
+\textbf{Semaine}&\textbf{Étape prévue}\\\midrule
+1 & Maquettes, diagrammes UML et schéma SQL.\\
+2 & Comptes, catalogue, fournisseurs et réceptions.\\
+3 & Caisse, alertes, inventaires et exports PDF.\\
+4 & Tests, corrections et préparation de la démonstration.\\\bottomrule
+\end{tabularx}\caption{Planning proposé dans le cahier des charges}\end{table}
+\section*{Annexe D -- Algorithme FEFO simplifié}
+\addcontentsline{toc}{section}{Annexe D -- Algorithme FEFO simplifié}
+\begin{verbatim}
+Pour chaque produit du panier :
+  Trier les lots vendables par date puis identifiant
+  restant = quantite demandee
+  Pour chaque lot :
+    prendre = min(restant, quantite du lot)
+    reserver prendre
+    restant = restant - prendre
+  Si restant > 0 : annuler tout le panier
+Enregistrer lignes, variations et quantites
+Valider la transaction
+Generer le ticket PDF
+\end{verbatim}
+Ce pseudo-code résume le principe métier, sans exposer la configuration ou les identifiants de connexion.

@@ -1,0 +1,35 @@
+\chapter{Architecture technique}
+\section{Architecture en couches}
+PHARMA utilise une organisation inspirée de MVC. Les vues FXML et le CSS affichent les contrôles à l'utilisateur. Les contrôleurs Java recueillent les saisies, déclenchent les opérations puis actualisent l'affichage. Le service métier centralise les validations, les autorisations et les transactions. Le DAO exécute les requêtes préparées par JDBC. MySQL conserve les données de manière relationnelle.
+
+\begin{figure}[H]\centering
+\setlength{\fboxsep}{10pt}
+\begin{tabular}{c}
+\colorbox{PharmaLight}{\parbox{10cm}{\centering\textbf{Présentation}\\JavaFX, FXML, CSS, contrôleurs}}\\[4pt]
+$\downarrow$\\[4pt]
+\colorbox{PharmaLight}{\parbox{10cm}{\centering\textbf{Métier}\\PharmaService, Domain, Password, Pdf}}\\[4pt]
+$\downarrow$\\[4pt]
+\colorbox{PharmaLight}{\parbox{10cm}{\centering\textbf{Persistance}\\Dao, Db, JDBC, transactions}}\\[4pt]
+$\downarrow$\\[4pt]
+\colorbox{PharmaLight}{\parbox{10cm}{\centering\textbf{Données}\\MySQL : tables, clés, contraintes, index}}\\
+\end{tabular}
+\caption{Organisation des couches de PHARMA}\end{figure}
+\section{Technologies retenues}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{p{3.4cm}Y}\toprule
+\textbf{Technologie}&\textbf{Utilisation}\\\midrule
+Java 21 & Langage de développement et exécution.\\
+JavaFX 21 & Interface graphique de bureau.\\
+FXML et CSS & Définition et style des composants visuels.\\
+Maven & Compilation, gestion des bibliothèques et tests.\\
+MySQL 8 & Stockage relationnel et transactions.\\
+JDBC & Liaison entre Java et MySQL.\\
+PDFBox & Génération de tickets et rapports PDF.\\
+Bouncy Castle & Hachage Argon2id des mots de passe.\\
+JUnit & Tests automatisés.\\
+jpackage & Création d'une image d'application Windows.\\\bottomrule
+\end{tabularx}\caption{Technologies utilisées}\end{table}
+\section{Organisation du code}
+Les classes \texttt{App} et \texttt{Launcher} démarrent l'application. \texttt{LoginController} et \texttt{MainController} contrôlent les interfaces. \texttt{PharmaService} définit les opérations métier. \texttt{Dao} regroupe les requêtes, \texttt{Db} gère les connexions, et \texttt{Domain} contient les types de données utilisés par le service. \texttt{DemoSetup} prépare l'environnement fictif de démonstration.
+
+Cette séparation limite le couplage : modifier la présentation d'un écran ne nécessite pas de réécrire les règles de réception ou de vente.

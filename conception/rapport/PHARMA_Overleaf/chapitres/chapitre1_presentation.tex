@@ -1,0 +1,26 @@
+\chapter{Présentation générale du projet}
+\section{Contexte et motivation}
+Dans une officine, un médicament peut être réceptionné plusieurs fois avec des numéros de lot et des dates différentes. Une erreur de suivi peut conduire à considérer un produit expiré comme disponible ou à ne pas anticiper une rupture. La gestion des stocks nécessite donc un niveau de détail plus précis que le simple total des entrées et des sorties.
+
+Le projet PHARMA étudie cette situation à travers une application locale en français. Il ne repose pas sur une enquête menée auprès d'une pharmacie précise : l'étude est une analyse d'un scénario métier défini dans le cahier des charges.
+\section{Étude de l'existant}
+Une gestion papier ou un tableau simple peut convenir à un petit nombre de produits, mais le suivi des lots et la mise à jour des quantités demandent des vérifications régulières. Les principales limites théoriques sont présentées dans le tableau suivant.
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{p{3.2cm}YY}\toprule
+\textbf{Approche} & \textbf{Avantages} & \textbf{Limites}\\\midrule
+Registre papier & Facile à démarrer. & Recherche manuelle, calculs et historique difficiles à rapprocher.\\
+Tableur simple & Tri et calculs rapides. & Contrôles de péremption et droits à structurer ; risque de modification involontaire.\\
+PHARMA & Lots, FEFO, rôles, mouvements et transactions. & Prototype local, dépendant de MySQL et limité à une officine.\\\bottomrule
+\end{tabularx}\caption{Comparaison des approches de gestion}\end{table}
+\section{Problématique}
+Comment concevoir une application de bureau capable de suivre chaque lot, d'éliminer les lots expirés des quantités vendables et de garantir que les ventes correspondent aux mouvements enregistrés ?
+\section{Objectifs}
+\begin{itemize}
+\item Centraliser le catalogue, les fournisseurs et les lots.
+\item Contrôler les quantités et les dates lors des réceptions.
+\item Automatiser la sélection des lots vendables selon FEFO.
+\item Fournir des tickets, des rapports et un historique des mouvements.
+\item Protéger l'accès par rôle et prévoir une procédure de sauvegarde.
+\end{itemize}
+\section{Périmètre}
+PHARMA fonctionne sur un poste Windows, avec MySQL local, pour une seule officine. Les quantités sont des boîtes entières et les prix sont exprimés en MAD. Les dossiers de patients, les ordonnances, les remboursements, les conseils médicaux et la gestion multisite ne font pas partie du projet.

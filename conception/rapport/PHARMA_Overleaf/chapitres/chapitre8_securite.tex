@@ -1,0 +1,20 @@
+\chapter{Sécurité et fiabilité}
+\section{Authentification et autorisations}
+Les mots de passe ne sont pas enregistrés en clair. Ils sont hachés et salés avec Argon2id. L'identifiant, le mot de passe et l'état du compte sont vérifiés. En plus du filtrage des menus, le service contrôle le rôle nécessaire à chaque opération.
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{Yccc}\toprule
+\textbf{Fonction} & \textbf{Agent} & \textbf{Responsable} & \textbf{Admin}\\\midrule
+Tableau de bord, catalogue (lecture), lots & Oui & Oui & Non\\
+Caisse, tickets & Oui & Oui & Non\\
+Catalogue (écriture), fournisseurs & Non & Oui & Non\\
+Réception, inventaire et rapports & Non & Oui & Non\\
+Comptes et sauvegardes & Non & Non & Oui\\\bottomrule
+\end{tabularx}\caption{Matrice simplifiée des autorisations}\end{table}
+\section{Protection des données}
+Les requêtes JDBC préparées séparent les valeurs saisies de la structure SQL. La configuration locale contenant les informations de connexion n'est pas incluse dans les archives de code source. Les identifiants de démonstration sont fictifs et ne doivent pas être réutilisés en production.
+\section{Transactions et cohérence}
+Une vente regroupe le ticket, les lignes, les mouvements et les quantités. Ces écritures appartiennent à une seule transaction. Les lots concernés sont verrouillés et leur quantité est contrôlée. En cas d'échec, \texttt{ROLLBACK} annule les modifications ; sinon, \texttt{COMMIT} confirme l'ensemble. Un identifiant unique d'opération évite certaines doubles validations. Après une interruption, le statut doit être vérifié avant de recommencer.
+\section{Sauvegarde et restauration}
+La sauvegarde utilise \texttt{mysqldump}. Une restauration de recette a été réalisée dans une base distincte pour comparer les quantités par lot et les totaux de ventes. Le démarrage quotidien déclenche une sauvegarde si nécessaire ; l'automatisation sans lancement de l'application exige une tâche Windows configurée séparément.
+\section{Limites de sécurité}
+Ces protections correspondent à un prototype local. Une exploitation réelle demanderait une politique d'accès à Windows, une rotation des secrets, une protection des sauvegardes, des tests de reprise et une validation professionnelle.

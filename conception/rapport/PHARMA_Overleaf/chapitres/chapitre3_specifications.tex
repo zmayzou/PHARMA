@@ -1,0 +1,42 @@
+\chapter{Spécifications fonctionnelles}
+\section{Fonctionnalités principales}
+\begin{longtable}{p{2cm}p{3cm}p{9.2cm}}
+\caption{Fonctions issues du cahier des charges}\label{tab:fonctions}\\
+\toprule\textbf{Code}&\textbf{Écran}&\textbf{Comportement attendu}\\\midrule\endfirsthead
+\toprule\textbf{Code}&\textbf{Écran}&\textbf{Comportement attendu}\\\midrule\endhead
+F01 & Connexion & Vérifier les identifiants, refuser les comptes inactifs, fermer la session et vider le panier.\\
+F02 & Tableau de bord & Afficher les ruptures, seuils bas, échéances et expirations ; chiffre d'affaires pour le responsable.\\
+F03 & Catalogue & Rechercher et gérer code, nom, forme, dosage, conditionnement, prix et seuil. Archiver seulement si stock physique nul.\\
+F04 & Fournisseurs & Enregistrer les coordonnées, modifier ou désactiver sans supprimer les réceptions anciennes.\\
+F05 & Réception & Saisir fournisseur, référence, lots, dates, quantités et prix d'achat ; contrôler puis valider.\\
+F06 & Caisse & Ajouter les articles, calculer le total, proposer la répartition FEFO, valider et générer un ticket PDF.\\
+F07 & Inventaire & Comparer le comptage par lot et conserver un motif pour tout écart.\\
+F08 & Rapports & Filtrer ventes et mouvements par période et produit ; exporter en PDF.\\
+F09 & Comptes & Créer un identifiant unique, attribuer le rôle, réinitialiser un mot de passe ou désactiver le compte.\\\bottomrule
+\end{longtable}
+\section{Règles de gestion}
+\begin{longtable}{p{1.6cm}p{4cm}p{8.8cm}}
+\caption{Les huit règles métier du projet}\\
+\toprule\textbf{Code}&\textbf{Règle}&\textbf{Description}\\\midrule\endfirsthead
+\toprule\textbf{Code}&\textbf{Règle}&\textbf{Description}\\\midrule\endhead
+R01 & Réception & Quantité positive, prix non négatif, péremption future et bon unique par fournisseur.\\
+R02 & Lot & Couple produit et numéro unique ; une nouvelle réception augmente ce lot seulement si la date concorde.\\
+R03 & Disponibilité & Quantité physique incluant les expirés ; quantité vendable excluant les dates passées ou égales au jour.\\
+R04 & Alertes & Rupture à zéro ; seuil bas de 1 au seuil inclus ; alerte à 30 jours inclus pour les lots non vides.\\
+R05 & FEFO & Sortir le lot vendable à date la plus proche, puis par identifiant si égalité.\\
+R06 & Atomicité & Recalculer les quantités ; annuler le panier entier si une seule ligne est insuffisante.\\
+R07 & Prix & Conserver le prix de vente unitaire et calculer les montants à deux décimales.\\
+R08 & Traçabilité & Conserver les mouvements datés, signés et motivés sans modifier les tickets passés.\\\bottomrule
+\end{longtable}
+\section{Exemple de traitement d'une vente}
+Un produit coûte 25,00 MAD. Le lot A (3 boîtes) expire dans 10 jours, le lot B (8 boîtes) dans 90 jours et 2 boîtes sont déjà expirées. Le stock physique est donc 13, mais seules 11 boîtes sont vendables. Pour vendre 5 boîtes, le système choisit 3 boîtes du lot A et 2 du lot B.
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrr}\toprule
+\textbf{Lot}&\textbf{Avant}&\textbf{Sortie}&\textbf{Après}\\\midrule
+A (10 jours)&3&3&0\\
+B (90 jours)&8&2&6\\
+Expiré&2&0&2\\\midrule
+Physique&13&5&8\\
+Vendable&11&5&6\\\bottomrule
+\end{tabular}\caption{Calcul des quantités avant et après la vente}\end{table}
+Le ticket vaut $5\times25=125$ MAD. Avec un seuil de 6, le produit déclenche désormais une alerte de stock bas. Une demande de 7 boîtes serait refusée tant que la quantité vendable reste à 6.

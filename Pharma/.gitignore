@@ -1,0 +1,8 @@
+target/
+.local/
+config.properties
+*.log
+*.sql.gz
+dist/
+tickets/
+

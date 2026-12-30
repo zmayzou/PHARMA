@@ -1,0 +1,23 @@
+\chapter{Tests et validation}\label{ch:tests}
+\section{Démarche de recette}
+La validation s'appuie sur les huit scénarios du cahier des charges. Les tests ont été exécutés sur Windows avec JDK 21, JavaFX 21.0.2 et MySQL 8.4.7, avec des données fictives. Les résultats proviennent du rapport de recette daté du 30 décembre 2026.
+\begin{longtable}{p{1.4cm}p{4.5cm}p{6.6cm}p{1.5cm}}
+\caption{Résultats des scénarios de recette}\\
+\toprule\textbf{Test}&\textbf{Action}&\textbf{Résultat observé}&\textbf{État}\\\midrule\endfirsthead
+\toprule\textbf{Test}&\textbf{Action}&\textbf{Résultat observé}&\textbf{État}\\\midrule\endhead
+T01 & Accès interdit et compte inactif & Refus d'inventaire à l'agent, de vente à l'admin et de connexion au compte inactif. & OK\\
+T02 & Réception de 10 boîtes puis doublon & Augmentation de 10 ; doublon bloqué ; contrôle du conflit de date. & OK\\
+T03 & Péremption J, J+30, J+31 & J non vendable ; J+30 alerte ; J+31 vendable hors alerte. & OK\\
+T04 & Vente FEFO sur deux lots & A : 3 ; B : 2 ; total 125 MAD ; physique 8 ; vendable 6 ; ticket PDF. & OK\\
+T05 & Quantité insuffisante & Panier refusé ; stock inchangé ; aucun nouveau ticket. & OK\\
+T06 & Retrait de deux boîtes expirées & Physique en baisse ; vendable inchangé ; mouvement avec auteur et motif. & OK\\
+T07 & Sauvegarde puis restauration & Quantités par lot et totaux identiques dans la base de recette. & OK\\
+T08 & Dix recherches parmi 5\,000 produits & Maximum de 11 ms côté service lors de la recette V2 sur le poste testé. & OK\\
+\bottomrule
+\end{longtable}
+\section{Tests automatisés et interface}
+La suite JUnit V2 contient huit tests métier et de mot de passe et un test d'interface, soit neuf tests réussis, sans échec ni erreur. La restauration T07 a été vérifiée séparément. Le chargement des vues JavaFX a été vérifié : cinq vues agent, neuf vues responsable et deux vues administrateur. Ces 16 chargements correspondent aux écrans par profil, non à 16 interfaces différentes.
+\section{Analyse des performances}
+Le seuil demandé est de deux secondes par recherche. Les dix recherches sur le jeu de 5\,000 produits fictifs ont donné un maximum de 11 ms côté service lors de la recette V2. Cette mesure ne représente pas un benchmark général ni le temps de rendu de l'interface sur tous les postes.
+\section{Limites de la recette}
+Les tests couvrent les règles principales et le chargement des vues. Tous les parcours de clics n'ont pas fait l'objet d'une recette manuelle exhaustive. Une panne de connexion exactement pendant le \texttt{COMMIT}, un usage sur un autre poste et une installation de production n'ont pas été validés.

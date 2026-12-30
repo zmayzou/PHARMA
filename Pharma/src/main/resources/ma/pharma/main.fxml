@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?><?import javafx.scene.control.*?><?import javafx.scene.shape.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="ma.pharma.MainController" styleClass="workspace">
+ <left>
+  <VBox spacing="20" prefWidth="230" minWidth="210" styleClass="sidebar">
+   <HBox alignment="CENTER_LEFT" spacing="12" styleClass="sidebar-brand">
+    <StackPane prefWidth="39" prefHeight="39" minWidth="39" minHeight="39" styleClass="logo-box"><SVGPath content="M 10 2 L 18 2 L 18 10 L 26 10 L 26 18 L 18 18 L 18 26 L 10 26 L 10 18 L 2 18 L 2 10 L 10 10 Z" styleClass="logo-cross" scaleX=".75" scaleY=".75"/></StackPane>
+    <VBox spacing="1"><Label text="pharma." styleClass="brand"/><Label text="GESTION D’OFFICINE" styleClass="sidebar-kicker"/></VBox>
+   </HBox>
+   <Separator styleClass="sidebar-rule"/>
+   <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="nav-scroll"><content><VBox fx:id="menu" spacing="5"/></content></ScrollPane>
+   <VBox spacing="7" styleClass="sidebar-footer">
+    <Label text="●  Instance locale" styleClass="connection-label"/>
+    <Label text="Édition académique  ·  V2" styleClass="sidebar-kicker"/>
+   </VBox>
+  </VBox>
+ </left>
+ <center>
+  <BorderPane>
+   <top>
+    <HBox spacing="18" alignment="CENTER_LEFT" styleClass="topbar">
+     <VBox spacing="2"><Label text="ESPACE DE TRAVAIL" styleClass="top-kicker"/><Label fx:id="pageLabel" text="Tableau de bord" styleClass="top-title"/></VBox>
+     <Region HBox.hgrow="ALWAYS"/>
+     <Label fx:id="dateLabel" styleClass="date-chip"/>
+     <Separator orientation="VERTICAL" prefHeight="28"/>
+     <StackPane prefWidth="38" prefHeight="38" minWidth="38" minHeight="38" styleClass="avatar"><Label fx:id="avatarLabel" text="P" styleClass="avatar-text"/></StackPane>
+     <VBox spacing="1"><Label fx:id="identity" styleClass="identity-name"/><Label fx:id="roleLabel" styleClass="top-kicker"/></VBox>
+     <Button text="Déconnexion" onAction="#logout" styleClass="logout"/>
+    </HBox>
+   </top>
+   <center><ScrollPane fitToWidth="true" fitToHeight="true" styleClass="content-scroll"><content><VBox fx:id="body" spacing="16" styleClass="content"/></content></ScrollPane></center>
+  </BorderPane>
+ </center>
+</BorderPane>

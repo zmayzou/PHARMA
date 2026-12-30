@@ -1,0 +1,33 @@
+\chapter{Analyse des besoins}
+\section{Identification des acteurs}
+Le système sépare la gestion commerciale, la gestion opérationnelle des stocks et l'administration technique. Un utilisateur possède un rôle actif.
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{p{3.4cm}Y}\toprule
+\textbf{Acteur} & \textbf{Responsabilités}\\\midrule
+Agent de vente & Consulter les produits et lots, surveiller les alertes, réaliser une vente et réimprimer un ticket.\\
+Responsable & Fonctions de l'agent, gestion du catalogue et des fournisseurs, réception, inventaire et rapports.\\
+Administrateur & Créer ou désactiver des comptes, attribuer les rôles, gérer les sauvegardes. Pas de vente avec ce rôle.\\\bottomrule
+\end{tabularx}\caption{Acteurs et responsabilités}\end{table}
+\section{Besoins fonctionnels}
+\begin{itemize}
+\item Authentifier chaque utilisateur et adapter le menu à son profil.
+\item Rechercher rapidement les produits par code ou nom.
+\item Identifier les ruptures, stocks bas, lots expirés et bientôt expirés.
+\item Enregistrer les entrées par fournisseur, bon et numéro de lot.
+\item Préparer le panier, calculer le montant et valider la vente de manière cohérente.
+\item Comparer le comptage réel aux quantités enregistrées ; documenter les corrections.
+\item Produire les rapports et conserver les données historiques.
+\end{itemize}
+\section{Besoins non fonctionnels}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{p{3.25cm}Y}\toprule
+\textbf{Critère} & \textbf{Attente}\\\midrule
+Ergonomie & Interface en français, lisible et adaptée aux rôles.\\
+Performance & Recherche par code en moins de deux secondes sur 5\,000 produits fictifs.\\
+Fiabilité & Pas de stock négatif ; annulation complète en cas d'échec.\\
+Sécurité & Hachage des mots de passe et vérification des autorisations côté service.\\
+Maintenabilité & Séparer interface, logique métier et accès aux données.\\
+Récupération & Sauvegarder les données et vérifier la restauration sur une base distincte.\\\bottomrule
+\end{tabularx}\caption{Besoins non fonctionnels}\end{table}
+\section{Critères d'acceptation}
+Les scénarios de recette couvrent notamment les accès interdits, la réception répétée, la péremption, les ventes FEFO, l'annulation d'un panier insuffisant, les retraits de lots, la restauration et le temps de recherche. Les résultats observés sont détaillés au chapitre~\ref{ch:tests}.

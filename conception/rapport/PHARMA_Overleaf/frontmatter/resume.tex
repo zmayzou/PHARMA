@@ -1,0 +1,10 @@
+\prelim{Résumé}
+PHARMA est une application de bureau conçue pour faciliter la gestion quotidienne d'une pharmacie. Le besoin principal consiste à suivre les produits par lot et par date de péremption, afin de distinguer les quantités réellement vendables des quantités encore présentes dans le stock physique.
+
+La solution permet de gérer les produits, les fournisseurs, les réceptions, les ventes, les inventaires et les rapports. Trois profils, l'agent de vente, le responsable et l'administrateur, disposent de droits adaptés à leurs responsabilités. La caisse applique le principe FEFO pour sélectionner en priorité les lots vendables dont la date de péremption est la plus proche.
+
+L'application repose sur Java 21, JavaFX, FXML, Maven et MySQL. Les traitements métier sont séparés de l'interface et de l'accès aux données. Les transactions garantissent qu'une vente refusée ne modifie ni le stock ni l'historique. Les mots de passe sont hachés avec Argon2id et les sauvegardes SQL permettent de préparer la récupération des données.
+
+Le prototype a été vérifié à l'aide de tests fonctionnels et techniques sur des données fictives. Il est destiné à une démonstration académique, et non à l'exploitation réelle d'une pharmacie.
+
+\noindent\textbf{\textcolor{PharmaBlue}{Mots-clés :}} JavaFX, MySQL, pharmacie, stock, lot, FEFO, UML, sécurité, transaction.

@@ -1,0 +1,12 @@
+\chapter{Conception UML}
+\section{Diagramme de cas d'utilisation}
+Le diagramme de cas d'utilisation représente les interactions entre les trois acteurs et le système. L'agent réalise les fonctions de consultation et de vente. Le responsable hérite des fonctions de vente et ajoute les fonctions de gestion. L'administrateur possède des permissions distinctes concernant les comptes et sauvegardes. Les opérations nécessitent une session authentifiée.
+\section{Diagramme de séquence}
+Le scénario présenté est la validation d'une vente. L'agent transmet le panier à la caisse ; le contrôleur appelle le service, qui ouvre une transaction et demande au DAO les lots vendables. Le service vérifie les quantités, détermine la répartition FEFO et enregistre les lignes de vente et mouvements. Si les quantités sont suffisantes, la transaction est validée. Sinon, elle est annulée. Le ticket est généré après la confirmation de la vente.
+\section{Diagramme d'états-transitions}
+Le diagramme d'états représente le cycle de vie d'un lot selon son stock et sa date de péremption. Un lot non vide peut être vendable, vendable à surveiller, ou expiré. Lorsqu'il ne contient plus de boîte, il est épuisé. Une réception ou une correction peut modifier sa quantité et conduire à une nouvelle évaluation de son état. Un lot expiré reste compté physiquement jusqu'au retrait mais ne peut pas être proposé à la vente.
+\section{Diagramme de classes}
+Le modèle conceptuel des classes métier représente les neuf entités et leurs associations ; il est détaillé au chapitre~\ref{ch:bd}. Il ne prétend pas reproduire exactement les classes Java, puisque la persistance repose sur JDBC et des types regroupés dans \texttt{Domain}.
+\diagramme{01_Diagramme_Cas_Utilisation.jpg}{Diagramme de cas d'utilisation de PHARMA}{fig:cas}
+\diagramme{02_Diagramme_Sequence.jpg}{Diagramme de séquence : validation d'une vente}{fig:sequence}
+\diagramme{04_Diagramme_Etat_Transition.jpg}{Diagramme d'états-transitions : cycle de vie d'un lot}{fig:etat}

@@ -1,0 +1,11 @@
+\chapter{Difficultés et solutions}
+\section{Gestion des lots et péremption}
+Les lots expirés ne peuvent pas être vendus mais doivent rester visibles dans le stock physique tant qu'ils sont présents. La solution consiste à utiliser la date du lot et à calculer séparément les deux quantités.
+\section{Validation d'une vente sur plusieurs lots}
+Le choix des lots doit être déterministe et le manque sur une seule ligne ne doit pas entraîner une mise à jour partielle. FEFO classe les lots selon la date, puis l'identifiant, et la transaction JDBC permet d'annuler toutes les écritures si une ligne est insuffisante.
+\section{Cohérence des réceptions}
+Le même bon peut être présenté deux fois par erreur. La contrainte unique fournisseur-référence et l'identifiant d'opération limitent cette duplication. Pour un lot déjà créé, une date différente doit être signalée plutôt que modifiée silencieusement.
+\section{Sauvegarde MySQL}
+Une erreur rencontrée pendant la création d'une sauvegarde provenait d'une option \texttt{database} dans la section de configuration utilisée par \texttt{mysqldump}. L'option a été retirée et les scripts corrigés. Une sauvegarde SQL a ensuite été produite avec succès et son marqueur de fin vérifié.
+\section{Ergonomie et réactivité}
+La première interface a été revue pour obtenir une navigation plus claire, des tableaux mieux hiérarchisés et une caisse avec un récapitulatif visible. Les transitions courtes et la connexion asynchrone n'ont pas changé les règles métier. La recette a été relancée après la refonte.

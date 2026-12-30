@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?><?import javafx.scene.control.*?><?import javafx.scene.shape.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="ma.pharma.LoginController" styleClass="login-background">
+ <left>
+  <VBox spacing="26" alignment="TOP_LEFT" prefWidth="440" minWidth="360" styleClass="login-aside">
+   <HBox alignment="CENTER_LEFT" spacing="12">
+    <StackPane prefWidth="46" prefHeight="46" minWidth="46" minHeight="46" styleClass="logo-box"><SVGPath content="M 10 2 L 18 2 L 18 10 L 26 10 L 26 18 L 18 18 L 18 26 L 10 26 L 10 18 L 2 18 L 2 10 L 10 10 Z" styleClass="logo-cross"/></StackPane>
+    <VBox spacing="1"><Label text="pharma." styleClass="login-brand"/><Label text="GESTION D’OFFICINE" styleClass="aside-kicker"/></VBox>
+   </HBox>
+   <Region VBox.vgrow="ALWAYS"/>
+   <Label text="VOTRE ESPACE DE TRAVAIL" styleClass="aside-kicker"/>
+   <Label text="Le contrôle,&#10;en toute&#10;simplicité." wrapText="true" styleClass="login-display"/>
+   <Label text="Vos stocks, vos lots et vos ventes réunis dans un espace clair et efficace." wrapText="true" styleClass="aside-muted"/>
+   <VBox spacing="13" styleClass="aside-features">
+    <HBox alignment="CENTER_LEFT" spacing="12"><Label text="01" styleClass="aside-number"/><Label text="Stocks et péremptions" styleClass="aside-feature"/></HBox>
+    <HBox alignment="CENTER_LEFT" spacing="12"><Label text="02" styleClass="aside-number"/><Label text="Ventes et tickets" styleClass="aside-feature"/></HBox>
+    <HBox alignment="CENTER_LEFT" spacing="12"><Label text="03" styleClass="aside-number"/><Label text="Traçabilité des mouvements" styleClass="aside-feature"/></HBox>
+   </VBox>
+   <Region VBox.vgrow="ALWAYS"/>
+   <Label text="PHARMA  /  ÉDITION ACADÉMIQUE" styleClass="aside-kicker"/>
+  </VBox>
+ </left>
+ <center>
+  <StackPane styleClass="login-main">
+   <VBox alignment="CENTER_LEFT" spacing="20" maxWidth="430" maxHeight="520" styleClass="login-card">
+    <Label text="ESPACE SÉCURISÉ" styleClass="eyebrow"/>
+    <VBox spacing="5"><Label text="Bienvenue." styleClass="login-title"/><Label text="Connectez-vous pour accéder à votre espace." styleClass="muted" wrapText="true"/></VBox>
+    <VBox spacing="7"><Label text="Identifiant" styleClass="field-label"/><TextField fx:id="login" promptText="Votre identifiant" styleClass="login-field"/></VBox>
+    <VBox spacing="7"><Label text="Mot de passe" styleClass="field-label"/><PasswordField fx:id="password" promptText="Votre mot de passe" onAction="#connect" styleClass="login-field"/></VBox>
+    <Button text="Se connecter  →" onAction="#connect" defaultButton="true" maxWidth="Infinity" styleClass="primary,login-submit"/>
+    <Label fx:id="error" wrapText="true" styleClass="error"/>
+    <Label text="Prototype académique · Données fictives" styleClass="muted"/>
+   </VBox>
+  </StackPane>
+ </center>
+</BorderPane>

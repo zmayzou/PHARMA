@@ -1,0 +1,23 @@
+\chapter{Conception de la base de données}\label{ch:bd}
+\section{Modèle conceptuel}
+La base relationnelle permet de mémoriser les produits, les lots et les opérations sans dupliquer inutilement les données. Le lot est lié à un seul produit ; un même produit peut avoir plusieurs lots. Une réception ou une vente peut contenir plusieurs lignes. Les mouvements permettent de retrouver la variation d'un lot, son auteur et son motif.
+\section{Schéma relationnel}
+\begin{longtable}{p{3.6cm}p{10.9cm}}
+\caption{Tables principales dans MySQL}\\
+\toprule\textbf{Table}&\textbf{Champs principaux}\\\midrule\endfirsthead
+\toprule\textbf{Table}&\textbf{Champs principaux}\\\midrule\endhead
+utilisateur & id, identifiant unique, mot de passe haché, rôle, actif\\
+produit & id, code unique, nom, forme, dosage, conditionnement, prix de vente, seuil, actif\\
+fournisseur & id, raison sociale, téléphone, email, actif\\
+lot & id, produit\_id, numéro, date de péremption, quantité\\
+reception & id, fournisseur\_id, référence du bon, date, utilisateur\_id, operation\_id\\
+ligne\_reception & id, reception\_id, lot\_id, quantité, prix d'achat\\
+vente & id, numéro de ticket, date, utilisateur\_id, total, operation\_id\\
+ligne\_vente & id, vente\_id, lot\_id, quantité, prix unitaire, libellé\\
+mouvement & id, lot\_id, utilisateur\_id, date, type, variation, motif, références des lignes\\\bottomrule
+\end{longtable}
+\section{Intégrité et optimisation}
+Les clés étrangères protègent les relations entre les tables. Les contraintes d'unicité évitent la duplication d'un code produit, d'un identifiant utilisateur, d'un numéro de ticket et d'un couple produit-lot. Le couple fournisseur-référence bon est également unique. L'index sur le nom du produit facilite les recherches ; l'index composé sur produit, date de péremption et identifiant de lot facilite la sélection FEFO.
+
+Les montants sont stockés avec le type SQL \texttt{DECIMAL(12,2)} et traités en Java avec \texttt{BigDecimal}, afin d'éviter les écarts liés aux nombres flottants. Les règles métier interdisent les quantités négatives et complètent les contraintes de la base.
+\diagramme{03_Diagramme_Classes.jpg}{Diagramme conceptuel des classes métier et associations}{fig:classes}

@@ -1,0 +1,21 @@
+\chapter{Réalisation de l'application}
+\section{Interface de connexion}
+L'écran d'accueil permet de saisir l'identifiant et le mot de passe. Après vérification du compte actif, l'utilisateur accède à son espace. L'interface utilise une palette bleu foncé et turquoise, une navigation latérale et des boutons cohérents. La connexion s'effectue de manière asynchrone pour limiter le blocage de l'interface.
+\capture{preview-login.png}{Écran de connexion (capture réelle du prototype)}{fig:login}
+\section{Tableau de bord}
+Le tableau de bord regroupe les indicateurs de stock et les alertes. Le responsable dispose également du chiffre d'affaires du jour. Les filtres permettent de consulter les listes correspondant aux alertes. Les informations sont calculées à partir des données enregistrées.
+\capture{preview-dashboard.png}{Tableau de bord et indicateurs de gestion}{fig:dashboard}
+\section{Catalogue et lots}
+Le catalogue permet de rechercher par code ou nom. Le responsable peut gérer la forme, le dosage, le conditionnement, le prix et le seuil. L'agent consulte ces informations sans les modifier. La liste des lots permet de suivre les quantités et les dates de péremption. Le stock physique et le stock vendable sont distingués.
+\capture{preview-catalog.png}{Catalogue de produits}{fig:catalogue}
+\section{Fournisseurs et réceptions}
+Le responsable sélectionne le fournisseur, enregistre la référence du bon et ajoute les lignes avec leurs numéros de lot, dates, quantités et prix d'achat. Le service vérifie chaque ligne, bloque les bons déjà enregistrés et vérifie la cohérence des dates des lots existants. Une réception validée entraîne une hausse du stock et un mouvement de type réception.
+\section{Caisse et tickets}
+La caisse contient une zone de recherche, le panier et le total. La répartition possible entre les lots est proposée. Le service revérifie les disponibilités au moment de la validation. Le ticket PDF numéroté indique les lignes, les prix, la date et le total. Les tickets précédents peuvent être retrouvés et réimprimés.
+\capture{preview-cash.png}{Interface de caisse et récapitulatif de vente}{fig:caisse}
+\section{Inventaire et rapports}
+L'inventaire permet de saisir le comptage d'un lot avec une justification. Le service calcule la différence entre le stock connu et le comptage ; le mouvement est conservé avec l'utilisateur et le motif. Les rapports permettent de filtrer les ventes et mouvements par période et produit, puis d'exporter les résultats en PDF.
+\section{Comptes et sauvegardes}
+L'administrateur attribue les rôles et active ou désactive les comptes sans effacer les opérations passées. Une sauvegarde SQL peut être déclenchée manuellement. Le logiciel crée aussi une sauvegarde quotidienne au premier démarrage de la journée.
+\section{Navigation et réactivité}
+Les transitions visuelles durent environ 125 millisecondes avec un léger déplacement de trois pixels et un effet d'opacité. La refonte de l'interface n'a ajouté aucune dépendance ; les accès restent définis par les rôles.

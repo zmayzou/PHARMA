@@ -1,0 +1,14 @@
+\chapter{Perspectives d'amélioration}
+\section{Améliorations fonctionnelles}
+\begin{itemize}
+\item Ajouter la lecture d'un code-barres pour accélérer la recherche en caisse.
+\item Prévoir un module d'approvisionnement avec propositions de commande en fonction du seuil et de l'historique.
+\item Ajouter des filtres de suivi et des tableaux de bord par période.
+\item Développer une procédure guidée de restauration, réservée aux utilisateurs autorisés.
+\end{itemize}
+\section{Améliorations techniques}
+La séparation des couches faciliterait une évolution vers une architecture client-serveur multi-postes, avec une authentification et une gestion des accès renforcées. Une telle évolution demanderait des tests de concurrence, de reprise après panne et des contrôles de sécurité supplémentaires.
+
+La planification des sauvegardes pourrait être complétée par une tâche quotidienne indépendante du démarrage du logiciel, un contrôle d'intégrité et une copie protégée sur un autre support.
+\section{Validation avant déploiement réel}
+PHARMA reste une application académique. Avant tout usage professionnel, il faudrait valider les besoins auprès des utilisateurs concernés, les exigences applicables, les workflows de vente, la sécurité et la restauration des données. Les fonctions médicales ou dossiers patients nécessiteraient une analyse spécifique ; elles ne sont pas prévues.

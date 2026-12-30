@@ -1,0 +1,47 @@
+# Données et secrets locaux
+**/.local/
+**/config.properties
+**/.env
+**/.env.*
+!**/.env.example
+**/client.cnf
+**/root.cnf
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.jks
+**/tickets/
+**/backups/
+**/*.sql.gz
+
+# Builds et archives de livraison
+**/target/
+**/dist/
+**/dist-*/
+**/livraison/
+**/node_modules/
+**/*.log
+**/*.class
+**/*.jar
+**/*.exe
+**/*.zip
+
+# Fichiers locaux d'IDE et OS
+**/.idea/
+**/.vscode/
+**/.settings/
+**/.classpath
+**/.project
+**/Thumbs.db
+**/Desktop.ini
+
+# Brouillons et rendus intermédiaires
+/Pharma/presentation/
+/conception/cahier-des-charges/*
+!/conception/cahier-des-charges/PHARMA_Cahier_des_charges_V2.pdf
+/conception/rapport/PHARMA_Overleaf/*.aux
+/conception/rapport/PHARMA_Overleaf/*.out
+/conception/rapport/PHARMA_Overleaf/*.toc
+/conception/rapport/PHARMA_Overleaf/*.lof
+/conception/rapport/PHARMA_Overleaf/*.lot
